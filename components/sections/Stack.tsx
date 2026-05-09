@@ -93,7 +93,9 @@ const cardAnim = {
   },
 };
 
-function SkillCard({ cat }) {
+type SkillCategory = (typeof categories)[number];
+
+function SkillCard({ cat }: { cat: SkillCategory }) {
   const [hovered, setHovered] = useState(false);
 
   return (

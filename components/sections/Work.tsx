@@ -56,8 +56,10 @@ const item = {
   },
 };
 
-function ProjectCard({ project }) {
-  const cardRef = useRef(null);
+type Project = (typeof projects)[number];
+
+function ProjectCard({ project }: { project: Project }) {
+  const cardRef = useRef<HTMLElement | null>(null);
   const [hovered, setHovered] = useState(false);
 
   const x = useMotionValue(0);
@@ -72,7 +74,7 @@ function ProjectCard({ project }) {
     damping: 30,
   });
 
-  function handleMouseMove(e) {
+  function handleMouseMove(e: React.MouseEvent<HTMLElement>) {
     const rect = cardRef.current?.getBoundingClientRect();
     if (!rect) return;
     const nx = (e.clientX - rect.left) / rect.width - 0.5;
